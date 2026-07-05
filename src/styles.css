@@ -1,0 +1,363 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ANOXIA — A studio for ambitious brands. Social · Web · Content.
+ * Black canvas, a single blue gradient sphere as the brand motif,
+ * Spectral serif display + Inter sans + JetBrains Mono labels.
+ * Light-blue signal accent. All tokens live here.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-sphere-core: var(--sphere-core);
+  --color-sphere-mid: var(--sphere-mid);
+  --color-sphere-edge: var(--sphere-edge);
+
+  --font-display: "Spectral", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.15 0.005 260);
+  --foreground: oklch(0.97 0.005 260);
+  --surface: oklch(0.12 0.006 260);
+
+  --card: oklch(0.18 0.008 260);
+  --card-foreground: oklch(0.97 0.005 260);
+  --popover: oklch(0.18 0.008 260);
+  --popover-foreground: oklch(0.97 0.005 260);
+
+  /* Light-blue signal accent (matches "actually" + labels) */
+  --primary: oklch(0.78 0.1 245);
+  --primary-foreground: oklch(0.16 0.02 260);
+
+  --secondary: oklch(0.24 0.01 260);
+  --secondary-foreground: oklch(0.97 0.005 260);
+
+  --muted: oklch(0.24 0.01 260);
+  --muted-foreground: oklch(0.66 0.01 260);
+
+  --accent: oklch(0.78 0.1 245);
+  --accent-foreground: oklch(0.16 0.02 260);
+
+  --destructive: oklch(0.6 0.24 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.97 0.005 260 / 0.1);
+  --input: oklch(0.97 0.005 260 / 0.14);
+  --ring: oklch(0.78 0.1 245);
+
+  /* Sphere gradient stops */
+  --sphere-core: oklch(0.82 0.08 235);
+  --sphere-mid: oklch(0.58 0.13 250);
+  --sphere-edge: oklch(0.32 0.1 258);
+
+  /* Lava-lamp sphere colours — a multitude of hues drifting inside the orb */
+  --lava-1: oklch(0.72 0.21 25);   /* warm red-orange */
+  --lava-2: oklch(0.82 0.18 80);   /* amber gold */
+  --lava-3: oklch(0.7 0.23 330);   /* magenta */
+  --lava-4: oklch(0.68 0.18 285);  /* violet */
+  --lava-5: oklch(0.8 0.15 200);   /* cyan */
+  --lava-6: oklch(0.74 0.2 145);   /* green */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* The ANOXIA brand sphere — a lava-lamp orb of drifting colour.
+     A dark base keeps it readable; blurred colour blobs roam inside,
+     blended together so the hues melt into one another. */
+  .sphere-surface {
+    background: radial-gradient(
+      circle at 38% 34%,
+      oklch(0.32 0.08 280) 0%,
+      oklch(0.18 0.04 270) 60%,
+      oklch(0.1 0.02 265) 100%
+    );
+    border-radius: 9999px;
+    overflow: hidden;
+    isolation: isolate;
+    /* Fade the drifting colour before it hits the circular clip so no blob
+       leaves a hard "corner" at the edge of the orb. */
+    -webkit-mask-image: radial-gradient(circle at center, #000 68%, transparent 99%);
+    mask-image: radial-gradient(circle at center, #000 68%, transparent 99%);
+  }
+
+  /* Rotating multicolour ring used as an outline (e.g. the Work avatar). */
+  .brand-conic {
+    background: conic-gradient(
+      from 0deg,
+      var(--lava-1),
+      var(--lava-2),
+      var(--lava-6),
+      var(--lava-5),
+      var(--lava-4),
+      var(--lava-3),
+      var(--lava-1)
+    );
+  }
+
+  /* Specular sheen so the orb still reads as a 3D sphere */
+  .sphere-sheen {
+    background: radial-gradient(
+      circle at 36% 30%,
+      oklch(1 0 0 / 0.5) 0%,
+      oklch(1 0 0 / 0.08) 18%,
+      transparent 42%
+    );
+    border-radius: 9999px;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .lava-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(18px);
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  .lava-1 {
+    width: 70%; height: 70%; left: 5%; top: 10%;
+    background: radial-gradient(circle, var(--lava-1) 0%, transparent 68%);
+    animation: lava-a 14s ease-in-out infinite;
+  }
+  .lava-2 {
+    width: 65%; height: 65%; right: 0%; top: 5%;
+    background: radial-gradient(circle, var(--lava-2) 0%, transparent 68%);
+    animation: lava-b 17s ease-in-out infinite;
+  }
+  .lava-3 {
+    width: 75%; height: 75%; left: 8%; bottom: 0%;
+    background: radial-gradient(circle, var(--lava-3) 0%, transparent 68%);
+    animation: lava-c 19s ease-in-out infinite;
+  }
+  .lava-4 {
+    width: 60%; height: 60%; right: 4%; bottom: 6%;
+    background: radial-gradient(circle, var(--lava-4) 0%, transparent 68%);
+    animation: lava-d 16s ease-in-out infinite;
+  }
+  .lava-5 {
+    width: 55%; height: 55%; left: 22%; top: 28%;
+    background: radial-gradient(circle, var(--lava-5) 0%, transparent 68%);
+    animation: lava-e 21s ease-in-out infinite;
+  }
+  .lava-6 {
+    width: 50%; height: 50%; right: 18%; top: 32%;
+    background: radial-gradient(circle, var(--lava-6) 0%, transparent 68%);
+    animation: lava-f 23s ease-in-out infinite;
+  }
+
+  .sphere-glow {
+    box-shadow:
+      0 0 90px -8px color-mix(in oklab, var(--lava-4) 45%, transparent),
+      0 0 120px -20px color-mix(in oklab, var(--lava-3) 35%, transparent),
+      inset -16px -22px 60px -10px oklch(0.05 0.02 265 / 0.85);
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 26s linear infinite;
+  }
+
+  /* Gentle breathing pulse for the footer orb. */
+  .animate-pulsate {
+    animation: pulsate 3.4s ease-in-out infinite;
+  }
+
+  .animate-reveal {
+    animation: reveal-up 0.9s var(--ease-out-expo) both;
+  }
+
+  .animate-float {
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  /* Multicolour brand gradient text — the lava hues, drifting across a word. */
+  .text-rainbow {
+    background: linear-gradient(
+      100deg,
+      var(--lava-1),
+      var(--lava-2),
+      var(--lava-6),
+      var(--lava-5),
+      var(--lava-4),
+      var(--lava-3),
+      var(--lava-1)
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hue-pan 9s linear infinite;
+  }
+
+  /* Soft multicolour wash for section backgrounds / dividers. */
+  .brand-wash {
+    background: radial-gradient(
+        60% 80% at 12% 18%,
+        color-mix(in oklab, var(--lava-3) 22%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        55% 75% at 88% 30%,
+        color-mix(in oklab, var(--lava-5) 22%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        70% 90% at 50% 110%,
+        color-mix(in oklab, var(--lava-2) 18%, transparent),
+        transparent 70%
+      );
+  }
+}
+
+@keyframes hue-pan {
+  to {
+    background-position: 220% center;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulsate {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* Lava-lamp blob drifts — each blob roams a different path and pulses scale */
+@keyframes lava-a {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  33% { transform: translate(18%, 22%) scale(1.25); }
+  66% { transform: translate(-12%, 14%) scale(0.85); }
+}
+@keyframes lava-b {
+  0%, 100% { transform: translate(0%, 0%) scale(1.1); }
+  40% { transform: translate(-22%, 26%) scale(0.8); }
+  70% { transform: translate(-8%, -16%) scale(1.2); }
+}
+@keyframes lava-c {
+  0%, 100% { transform: translate(0%, 0%) scale(0.9); }
+  35% { transform: translate(20%, -22%) scale(1.2); }
+  65% { transform: translate(8%, -8%) scale(1); }
+}
+@keyframes lava-d {
+  0%, 100% { transform: translate(0%, 0%) scale(1.15); }
+  45% { transform: translate(-18%, -20%) scale(0.85); }
+  75% { transform: translate(-26%, 8%) scale(1.1); }
+}
+@keyframes lava-e {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  30% { transform: translate(24%, 18%) scale(1.3); }
+  60% { transform: translate(-16%, 24%) scale(0.9); }
+}
+@keyframes lava-f {
+  0%, 100% { transform: translate(0%, 0%) scale(0.95); }
+  40% { transform: translate(-24%, -14%) scale(1.25); }
+  72% { transform: translate(16%, 18%) scale(0.85); }
+}
